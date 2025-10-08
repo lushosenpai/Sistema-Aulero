@@ -148,8 +148,8 @@ router.post('/', async (req, res) => {
       hora_fin
     } = req.body;
     
-    // Validaciones básicas
-    if (!aula_id || !solicitante_nombre || !solicitante_email || !motivo || !hora_inicio || !hora_fin) {
+    // Validaciones básicas (nombre y email ahora opcionales, asignatura obligatoria para cuatrimestre)
+    if (!aula_id || !motivo || !hora_inicio || !hora_fin) {
       return res.status(400).json({
         success: false,
         error: 'Faltan campos requeridos básicos'
@@ -186,6 +186,13 @@ router.post('/', async (req, res) => {
         return res.status(400).json({
           success: false,
           error: 'Debe seleccionar al menos una carrera'
+        });
+      }
+      
+      if (!asignatura_id) {
+        return res.status(400).json({
+          success: false,
+          error: 'Debe seleccionar una asignatura'
         });
       }
     }

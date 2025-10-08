@@ -27,6 +27,7 @@ const ReservasManager = () => {
 
   // Estados del formulario
   const [tipoReserva, setTipoReserva] = useState('cuatrimestre'); // 'cuatrimestre' o 'eventual'
+  const [filtroFacultad, setFiltroFacultad] = useState(''); // Filtro para carreras por facultad
   const [formData, setFormData] = useState({
     tipo_reserva: 'cuatrimestre',
     aula_id: '',
@@ -145,6 +146,10 @@ const ReservasManager = () => {
         setError('Debe seleccionar al menos una carrera');
         return;
       }
+      if (!formData.asignatura_id) {
+        setError('Debe seleccionar una asignatura');
+        return;
+      }
     }
     
     try {
@@ -170,6 +175,7 @@ const ReservasManager = () => {
 
   const resetForm = () => {
     setTipoReserva('cuatrimestre');
+    setFiltroFacultad('');
     setFormData({
       tipo_reserva: 'cuatrimestre',
       aula_id: '',
@@ -478,29 +484,27 @@ const ReservasManager = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Nombre Completo *
+                        Nombre Completo
                       </label>
                       <input
                         type="text"
-                        required
                         value={formData.solicitante_nombre}
                         onChange={(e) => setFormData({...formData, solicitante_nombre: e.target.value})}
                         className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                        placeholder="Nombre completo"
+                        placeholder="Nombre completo (opcional)"
                       />
                     </div>
                     
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Email *
+                        Email
                       </label>
                       <input
                         type="email"
-                        required
                         value={formData.solicitante_email}
                         onChange={(e) => setFormData({...formData, solicitante_email: e.target.value})}
                         className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                        placeholder="email@ejemplo.com"
+                        placeholder="email@ejemplo.com (opcional)"
                       />
                     </div>
                     
@@ -662,8 +666,48 @@ const ReservasManager = () => {
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         Carreras * (puede seleccionar múltiples)
                       </label>
+                      
+                      {/* Filtro por Facultad */}
+                      <div className="mb-3 flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setFiltroFacultad('')}
+                          className={`flex-1 px-3 py-2 text-sm rounded-lg border-2 transition-all ${
+                            filtroFacultad === ''
+                              ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold'
+                              : 'border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-400'
+                          }`}
+                        >
+                          Todas
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setFiltroFacultad('FICA')}
+                          className={`flex-1 px-3 py-2 text-sm rounded-lg border-2 transition-all ${
+                            filtroFacultad === 'FICA'
+                              ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold'
+                              : 'border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-400'
+                          }`}
+                        >
+                          FICA
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setFiltroFacultad('FCEJS')}
+                          className={`flex-1 px-3 py-2 text-sm rounded-lg border-2 transition-all ${
+                            filtroFacultad === 'FCEJS'
+                              ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold'
+                              : 'border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-400'
+                          }`}
+                        >
+                          FCEJS
+                        </button>
+                      </div>
+                      
                       <div className="border border-gray-300 dark:border-gray-600 rounded-lg p-3 max-h-48 overflow-y-auto bg-white dark:bg-gray-700">
-                        {carreras.map(carrera => (
+                        {carreras
+                          .filter(carrera => !filtroFacultad || carrera.facultad === filtroFacultad)
+                          .map(carrera => (
                           <label
                             key={carrera.id}
                             className="flex items-center p-2 hover:bg-gray-100 dark:hover:bg-gray-600 rounded cursor-pointer"
@@ -684,6 +728,11 @@ const ReservasManager = () => {
                             </div>
                           </label>
                         ))}
+                        {carreras.filter(carrera => !filtroFacultad || carrera.facultad === filtroFacultad).length === 0 && (
+                          <p className="text-sm text-gray-500 dark:text-gray-400 text-center py-4">
+                            No hay carreras disponibles para esta facultad
+                          </p>
+                        )}
                       </div>
                       {formData.carreras_ids && formData.carreras_ids.length > 0 && (
                         <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
@@ -692,26 +741,30 @@ const ReservasManager = () => {
                       )}
                     </div>
                     
-                    {/* Asignatura (opcional para filtrar materias) */}
-                    {materias.length > 0 && (
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                          Asignatura
-                        </label>
-                        <select
-                          value={formData.asignatura_id}
-                          onChange={(e) => setFormData({...formData, asignatura_id: e.target.value})}
-                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                        >
-                          <option value="">Seleccionar asignatura (opcional)</option>
-                          {materias.map(materia => (
-                            <option key={materia.id} value={materia.id}>
-                              {materia.nombre}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
+                    {/* Asignatura (obligatoria) */}
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Asignatura *
+                      </label>
+                      <select
+                        required
+                        value={formData.asignatura_id}
+                        onChange={(e) => setFormData({...formData, asignatura_id: e.target.value})}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      >
+                        <option value="">Seleccionar asignatura</option>
+                        {materias.map(materia => (
+                          <option key={materia.id} value={materia.id}>
+                            {materia.nombre}
+                          </option>
+                        ))}
+                      </select>
+                      {materias.length === 0 && (
+                        <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
+                          ⚠️ Seleccione al menos una carrera para ver las asignaturas disponibles
+                        </p>
+                      )}
+                    </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                       <div>
