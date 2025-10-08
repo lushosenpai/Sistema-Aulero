@@ -2,12 +2,46 @@
 
 Sistema web completo para consulta y gestión de horarios universitarios con autenticación de usuarios, desarrollado con React + Tailwind CSS en el frontend y Node.js + Express + MySQL en el backend.
 
-![Estado](https://img.shields.io/badge/Estado-Producción%20Ready-success)
+![Estado](https://img.shields.io---
+
+## 📚 Documentación
+
+### Documentación Principal
+- **[QUICK_START_NEW.md](QUICK_START_NEW.md)** - Guía de inicio rápido con scripts automáticos
+- **[README.md](README.md)** - Este archivo (documentación general)
+
+### Documentación Técnica (📁 docs/)
+- **[MANUAL_USUARIO_COMPLETO.md](docs/MANUAL_USUARIO_COMPLETO.md)** - Guía detallada para usuarios finales
+- **[DOCUMENTACION_TECNICA_AUTH.md](docs/DOCUMENTACION_TECNICA_AUTH.md)** - Arquitectura y API completa
+- **[IMPLEMENTACION_COMPLETADA.md](docs/IMPLEMENTACION_COMPLETADA.md)** - Resumen de implementación
+- **[REFERENCIA_CAMPOS.md](docs/REFERENCIA_CAMPOS.md)** - Referencia de campos y API
+- **[PERMISOS_POR_ROL.md](docs/PERMISOS_POR_ROL.md)** - Matriz de permisos por rol
+- **[CREDENCIALES.md](docs/CREDENCIALES.md)** - Credenciales de acceso
+
+### Guías de Funcionalidades (📁 docs/)
+- **[INTEGRACION_DATI.md](docs/INTEGRACION_DATI.md)** - Integración con Sistema DATI
+- **[GUIA_IMPLEMENTACION_RESERVAS.md](docs/GUIA_IMPLEMENTACION_RESERVAS.md)** - Sistema de reservas
+- **[FILTRO_FACULTADES_CARRERAS.md](docs/FILTRO_FACULTADES_CARRERAS.md)** - Filtros jerárquicos
+- **[SOLUCION_CARGA_MATERIAS.md](docs/SOLUCION_CARGA_MATERIAS.md)** - Carga de materias
+- **[RESERVAS_MEJORADAS.md](docs/RESERVAS_MEJORADAS.md)** - Mejoras en reservas
+- **[NUEVAS_FUNCIONALIDADES.md](docs/NUEVAS_FUNCIONALIDADES.md)** - Changelog de funcionalidades
+
+### Solución de Problemas (📁 docs/)
+- **[TROUBLESHOOTING_MODAL_HORARIOS.md](docs/TROUBLESHOOTING_MODAL_HORARIOS.md)** - Solución de errores comunes
+
+### Base de Datos (📁 database/)
+- **[PHPMYADMIN_GUIDE.md](database/PHPMYADMIN_GUIDE.md)** - Guía de phpMyAdmin
+- **[schema.sql](database/schema.sql)** - Esquema completo de BD
+- **[auth_system.sql](database/auth_system.sql)** - Sistema de autenticación
+
+----Producción%20Ready-success)
 ![Versión](https://img.shields.io/badge/Versión-1.0.0-blue)
 ![Backend](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-green)
 ![Frontend](https://img.shields.io/badge/Frontend-React%2018-blue)
 ![DB](https://img.shields.io/badge/Database-MySQL-orange)
 ![Auth](https://img.shields.io/badge/Auth-JWT-red)
+
+> **✨ Sistema listo para producción** - Sistema completo de gestión de horarios universitarios con autenticación, roles de usuario y reservas de aulas.
 
 ---
 
@@ -85,62 +119,65 @@ Password: admin123
 
 ```
 sistema-aulero/
-├── backend/
+├── 📂 backend/                      # Servidor Node.js + Express
 │   ├── config/
 │   │   └── database.js              # Configuración de MySQL
 │   ├── middleware/
 │   │   └── auth.js                  # JWT authentication & authorization
-│   ├── routes/
-│   │   ├── auth.js                  # Login, registro, gestión de usuarios
+│   ├── routes/                      # Rutas API
+│   │   ├── auth.js                  # Login, registro, usuarios
 │   │   ├── carreras.js              # Endpoints de carreras
-│   │   ├── materias.js              # Endpoints de materias (con anuales)
-│   │   ├── horarios.js              # Endpoints de horarios (profesor opcional)
+│   │   ├── materias.js              # Endpoints de materias
+│   │   ├── horarios.js              # Endpoints de horarios
 │   │   ├── aulas.js                 # Endpoints de aulas
 │   │   ├── profesores.js            # Endpoints de profesores
-│   │   └── reservas.js              # Endpoints de reservas
+│   │   ├── reservas.js              # Endpoints de reservas
+│   │   └── dati.js                  # Integración DATI
 │   ├── server.js                    # Servidor principal
-│   ├── package.json
-│   └── .env                         # Variables de entorno
+│   └── package.json
 │
-├── frontend/
+├── 📂 frontend/                     # React + Tailwind CSS
 │   ├── public/
-│   │   ├── index.html
 │   │   └── favicon.svg
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── Login.js             # Pantalla de login/registro
-│   │   │   ├── UserManagement.js    # Panel de admin de usuarios
-│   │   │   ├── Header.js            # Header con menú de usuario
-│   │   │   ├── TabNavigation.js     # Navegación con permisos
-│   │   │   ├── HorarioGrid.js       # Grilla de horarios
-│   │   │   ├── HorarioUploader.js   # Carga de horarios
-│   │   │   ├── ReservasManager.js   # Gestión de reservas
-│   │   │   ├── SearchModal.js       # Buscador avanzado
-│   │   │   ├── ExportModal.js       # Exportación de datos
-│   │   │   └── FavoritesPanel.js    # Panel de favoritos
-│   │   ├── services/
-│   │   │   ├── auth.js              # Servicio de autenticación
-│   │   │   └── api.js               # Cliente Axios con interceptores
-│   │   ├── App.js                   # Componente principal
-│   │   ├── index.js
-│   │   └── index.css
+│   │   ├── components/              # Componentes React
+│   │   ├── services/                # Servicios API
+│   │   └── App.js                   # App principal
 │   ├── package.json
 │   └── tailwind.config.js
 │
-├── database/
-│   ├── schema.sql                   # Esquema completo de BD
-│   ├── auth_system.sql              # Tablas de autenticación
-│   ├── sample_data.sql              # Datos de ejemplo
-│   ├── reservas_schema.sql          # Schema de reservas
-│   └── adaptar/
-│       └── CORREGIR_ABOGACIA_FINAL.sql  # Corrección de materias
+├── 📂 database/                     # Scripts SQL
+│   ├── schema.sql                   # Esquema completo
+│   ├── auth_system.sql              # Tablas de auth
+│   ├── PHPMYADMIN_GUIDE.md          # Guía phpMyAdmin
+│   └── adaptar/                     # Scripts de adaptación
 │
-├── MANUAL_USUARIO_COMPLETO.md       # Guía para usuarios finales
-├── DOCUMENTACION_TECNICA_AUTH.md    # Documentación técnica completa
-├── CHECKLIST_AUTH.md                # Lista de verificación
-├── RESUMEN_EJECUTIVO.md             # Resumen del proyecto
-├── QUICK_START.md                   # Inicio rápido
-└── README.md                        # Este archivo
+├── 📂 docs/                         # Documentación técnica
+│   ├── MANUAL_USUARIO_COMPLETO.md
+│   ├── DOCUMENTACION_TECNICA_AUTH.md
+│   ├── IMPLEMENTACION_COMPLETADA.md
+│   ├── REFERENCIA_CAMPOS.md
+│   ├── PERMISOS_POR_ROL.md
+│   ├── CREDENCIALES.md
+│   ├── INTEGRACION_DATI.md
+│   ├── GUIA_IMPLEMENTACION_RESERVAS.md
+│   ├── FILTRO_FACULTADES_CARRERAS.md
+│   ├── SOLUCION_CARGA_MATERIAS.md
+│   ├── RESERVAS_MEJORADAS.md
+│   ├── NUEVAS_FUNCIONALIDADES.md
+│   └── TROUBLESHOOTING_MODAL_HORARIOS.md
+│
+├── 📂 implementacion/               # Guías de implementación
+│   ├── GUIA_USO_PROMPT_IA.md
+│   ├── INICIO_CON_IA.md
+│   └── PROMPT_PARA_IA.md
+│
+├── 📄 README.md                     # Este archivo
+├── 📄 QUICK_START_NEW.md            # Inicio rápido
+├── 🚀 START.bat                     # Script inicio Windows
+├── 🛑 STOP.bat                      # Script detener Windows
+├── ⚙️ install.bat / install.sh      # Scripts instalación
+└── 📦 package.json                  # Dependencias raíz
 ```
 
 ---
@@ -172,85 +209,41 @@ sistema-aulero/
 
 ## 🚀 Instalación y Configuración
 
-### Prerrequisitos
-- Node.js 16 o superior
-- XAMPP (o MySQL standalone)
-- npm o yarn
+### Instalación Rápida (Recomendado)
 
-### 1. Clonar el Repositorio
+#### Windows
 ```bash
-git clone <url-del-repo>
-cd sistema-aulero
+# 1. Instalar dependencias
+install.bat
+
+# 2. Configurar base de datos (ver guía en database/PHPMYADMIN_GUIDE.md)
+
+# 3. Iniciar sistema
+START.bat
+
+# El sistema se iniciará automáticamente en:
+# - Backend: http://localhost:3001
+# - Frontend: http://localhost:3000
 ```
 
-### 2. Configurar Base de Datos
+#### Linux/Mac
+```bash
+# 1. Instalar dependencias
+chmod +x install.sh
+./install.sh
 
-1. Iniciar XAMPP (Apache + MySQL)
-2. Abrir phpMyAdmin: http://localhost/phpmyadmin
-3. Crear base de datos:
-   ```sql
-   CREATE DATABASE sistema_aulero CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
-4. Ejecutar scripts en orden:
-   ```bash
-   database/schema.sql                    # Esquema principal
-   database/sample_data.sql               # Datos de ejemplo
-   database/auth_system.sql               # Sistema de autenticación
-   database/adaptar/CORREGIR_ABOGACIA_FINAL.sql  # Correcciones
-   ```
+# 2. Configurar base de datos
 
-### 3. Configurar Backend
+# 3. Iniciar backend
+cd backend && npm start
 
-1. Navegar a la carpeta backend:
-   ```bash
-   cd backend
-   ```
+# 4. Iniciar frontend (nueva terminal)
+cd frontend && npm start
+```
 
-2. Instalar dependencias:
-   ```bash
-   npm install
-   ```
+### Configuración Detallada
 
-3. Crear archivo `.env`:
-   ```env
-   DB_HOST=localhost
-   DB_USER=root
-   DB_PASSWORD=
-   DB_NAME=sistema_aulero
-   DB_PORT=3306
-   JWT_SECRET=tu_clave_secreta_super_segura
-   PORT=3001
-   ```
-
-4. Iniciar servidor:
-   ```bash
-   node server.js
-   ```
-   
-   ✅ Debe mostrar:
-   ```
-   🚀 Servidor corriendo en puerto 3001
-   ✅ Conectado a MySQL
-   ```
-
-### 4. Configurar Frontend
-
-1. Navegar a la carpeta frontend:
-   ```bash
-   cd ../frontend
-   ```
-
-2. Instalar dependencias:
-   ```bash
-   npm install
-   ```
-
-3. Iniciar aplicación:
-   ```bash
-   npm start
-   ```
-   
-   ✅ Se abrirá automáticamente en http://localhost:3000
+Ver la guía completa en **[QUICK_START_NEW.md](QUICK_START_NEW.md)** para instrucciones paso a paso.
 
 ---
 
@@ -327,43 +320,36 @@ curl -X GET http://localhost:3001/api/auth/me \
 
 ## 🐛 Solución de Problemas
 
-### Backend no inicia
-```bash
-# Verificar que MySQL esté corriendo
-# En XAMPP: Apache y MySQL deben estar en verde
+### Problemas Comunes
 
-# Verificar puerto 3001 disponible
-netstat -ano | findstr :3001
+**Backend no inicia**
+- Verificar que MySQL esté corriendo en XAMPP
+- Verificar puerto 3001 disponible: `netstat -ano | findstr :3001`
+- Verificar configuración en `backend/.env`
 
-# Si está ocupado, cambiar PORT en .env
-```
+**Frontend no conecta**
+- Verificar que backend esté corriendo en puerto 3001
+- Abrir http://localhost:3001/api/health para verificar
 
-### Frontend no conecta con backend
-```bash
-# Verificar que backend esté corriendo en 3001
-# Verificar CORS en backend/server.js
-# Verificar URL en frontend/src/services/api.js
-```
+**Error de autenticación**
+- Verificar JWT_SECRET en `backend/.env`
+- Hacer logout y login nuevamente
+- Limpiar localStorage del navegador
 
-### Error de autenticación
-```bash
-# Verificar que JWT_SECRET esté configurado en .env
-# Verificar que el token no haya expirado (24h)
-# Hacer logout y login nuevamente
-```
+**Base de datos no conecta**
+- Verificar que MySQL esté corriendo
+- Verificar credenciales en `backend/.env`
+- Ver guía completa: `database/PHPMYADMIN_GUIDE.md`
 
-### Base de datos no conecta
-```bash
-# Verificar credenciales en backend/.env
-# Verificar que MySQL esté corriendo
-# Ejecutar scripts SQL en orden correcto
-```
+### Documentación Adicional
+- **Errores de horarios:** `docs/TROUBLESHOOTING_MODAL_HORARIOS.md`
+- **Guía completa:** `docs/MANUAL_USUARIO_COMPLETO.md`
 
 ---
 
 ## 🔮 Roadmap - Mejoras Futuras
 
-### Versión 1.1 (Próxima)
+### Versión 1.1
 - [ ] Recuperación de contraseña por email
 - [ ] Cambio de contraseña desde perfil
 - [ ] Notificaciones push para reservas
@@ -372,7 +358,7 @@ netstat -ano | findstr :3001
 ### Versión 1.2
 - [ ] Historial de cambios en horarios
 - [ ] Reportes y estadísticas de uso
-- [ ] Dashboard para administradores
+- [ ] Dashboard para administradores mejorado
 - [ ] Avatar personalizado con imagen
 
 ### Versión 2.0
@@ -380,38 +366,6 @@ netstat -ano | findstr :3001
 - [ ] Autenticación de dos factores (2FA)
 - [ ] OAuth (Google, Microsoft)
 - [ ] App móvil (React Native)
-- [ ] API pública con Swagger
-
----
-
-## 🤝 Contribución
-
-### Flujo de Trabajo
-1. Fork el repositorio
-2. Crear rama de feature (`git checkout -b feature/NuevaFuncionalidad`)
-3. Commit cambios (`git commit -m 'Agregar nueva funcionalidad'`)
-4. Push a la rama (`git push origin feature/NuevaFuncionalidad`)
-5. Crear Pull Request
-
-### Convenciones de Código
-- **Backend:** Usar camelCase para variables y funciones
-- **Frontend:** Componentes en PascalCase
-- **SQL:** UPPER_CASE para palabras clave
-- **Commits:** Mensajes descriptivos en español
-
----
-
-## 📝 Changelog
-
-### v1.0.0 (Actual)
-- ✅ Sistema de autenticación completo con JWT
-- ✅ 4 roles de usuario (Invitado, Estudiante, Docente, Admin)
-- ✅ Panel de administración de usuarios
-- ✅ Navegación dinámica según permisos
-- ✅ Corrección de distribución de materias de Abogacía
-- ✅ Sistema de materias anuales
-- ✅ Profesor opcional en horarios
-- ✅ Documentación completa del sistema
 
 ---
 
@@ -421,294 +375,32 @@ Este proyecto es de uso interno para la Universidad Nacional de San Luis (UNSL).
 
 ---
 
-## 👥 Equipo de Desarrollo
-
-- **Sistema de Autenticación:** Implementado
-- **Frontend:** React + Tailwind CSS
-- **Backend:** Node.js + Express
-- **Base de Datos:** MySQL
-
----
-
-## 📞 Contacto y Soporte
+## 👥 Contacto y Soporte
 
 ### Acceso al Sistema
-- **URL:** http://localhost:3000
-- **Admin:** admin@sistema.com / admin123
+- **Frontend:** http://localhost:3000
+- **Backend API:** http://localhost:3001
 - **phpMyAdmin:** http://localhost/phpmyadmin
+- **Admin:** admin@sistema.com / admin123
 
 ### Puertos Utilizados
-- **Backend:** 3001
-- **Frontend:** 3000
-- **MySQL:** 3306
-- **Apache:** 80
+- Backend: `3001`
+- Frontend: `3000`
+- MySQL: `3306`
+- Apache: `80`
 
 ---
 
-## ⭐ Características Destacadas
+## ⭐ Agradecimientos
 
-- 🔐 **Autenticación robusta** con JWT y bcrypt
-- 👥 **4 roles de usuario** con permisos específicos
-- 🎨 **Interfaz moderna** y responsive
-- 📊 **Panel de administración** completo
-- 🔄 **Materias anuales** funcionando correctamente
-- 📝 **Profesor opcional** en carga de horarios
-- 📚 **Documentación completa** y detallada
-- 🚀 **Listo para producción**
+Sistema desarrollado para facilitar la gestión de horarios universitarios en la UNSL.
 
 ---
 
-## 🎯 Estado del Proyecto
-
-**✅ COMPLETO Y FUNCIONAL - PRODUCCIÓN READY**
-
-- Todas las funcionalidades implementadas
-- Sistema de autenticación operativo
-- Base de datos estructurada y poblada
-- Documentación completa generada
-- Sin errores conocidos
-- Listo para uso en producción
-
----
-
-**Versión:** 1.0.0
-**Última actualización:** 2024
-**Estado:** ✅ Producción Ready
+**Versión:** 1.0.0  
+**Estado:** ✅ Producción Ready  
+**Última actualización:** Octubre 2025
 
 ---
 
 **¡Gracias por usar el Sistema de Gestión de Horarios UNSL! 🎓🚀**
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── HorarioGrid.js   # Grilla de horarios
-│   │   │   ├── SearchModal.js   # Modal de búsqueda
-│   │   │   ├── ExportModal.js   # Modal de exportación
-│   │   │   └── FavoritesPanel.js # Panel de favoritos
-│   │   ├── services/
-│   │   │   └── api.js           # Cliente API
-│   │   ├── App.js               # Componente principal
-│   │   ├── index.js
-│   │   └── index.css            # Estilos Tailwind
-│   ├── package.json
-│   ├── tailwind.config.js
-│   └── postcss.config.js
-├── database/
-│   ├── schema.sql               # Esquema de la base de datos
-│   ├── sample_data.sql          # Datos de ejemplo
-│   └── ejemplo_json.json        # JSON de ejemplo
-└── README.md
-```
-
-## 🛠️ Instalación y Configuración
-
-### Prerrequisitos
-- Node.js (v16 o superior)
-- MySQL / XAMPP con phpMyAdmin
-- npm o yarn
-
-### 1. Configurar Base de Datos
-
-1. Iniciar XAMPP y MySQL
-2. Abrir phpMyAdmin: http://localhost/phpmyadmin
-3. Crear base de datos `sistema_aulero`
-4. Importar schema:
-```sql
--- En phpMyAdmin, importar archivo: database/schema.sql
-```
-5. Importar datos de ejemplo:
-```sql
--- En phpMyAdmin, importar archivo: database/sample_data.sql
-```
-
-**Guía detallada**: Ver [PHPMYADMIN_GUIDE.md](PHPMYADMIN_GUIDE.md)
-
-### 2. Configurar Backend
-
-1. Navegar al directorio backend:
-```bash
-cd backend
-```
-
-2. Instalar dependencias:
-```bash
-npm install
-```
-
-3. Configurar variables de entorno (editar `.env`):
-```env
-NODE_ENV=development
-PORT=3001
-FRONTEND_URL=http://localhost:3000
-
-# MySQL / XAMPP
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=sistema_aulero
-DB_USER=root
-DB_PASSWORD=
-```
-
-4. Iniciar servidor:
-```bash
-npm run dev
-```
-
-El backend estará disponible en `http://localhost:3001`
-
-### 3. Configurar Frontend
-
-1. Navegar al directorio frontend:
-```bash
-cd frontend
-```
-
-2. Instalar dependencias:
-```bash
-npm install
-```
-
-3. Iniciar aplicación:
-```bash
-npm start
-```
-
-El frontend estará disponible en `http://localhost:3000`
-
-## 📡 API Endpoints
-
-### Carreras
-- `GET /api/carreras` - Obtener todas las carreras
-- `GET /api/carreras/:id` - Obtener carrera por ID
-
-### Materias
-- `GET /api/materias` - Obtener materias (filtros: carrera_id, anio, cuatrimestre)
-- `GET /api/materias/search` - Buscar materias por nombre/código
-
-### Horarios
-- `GET /api/horarios` - Obtener horarios con filtros
-- `GET /api/horarios/grilla` - Grilla semanal formateada
-
-### Profesores
-- `GET /api/profesores` - Obtener profesores
-- `GET /api/profesores/search` - Buscar profesores
-
-### Aulas
-- `GET /api/aulas` - Obtener aulas
-
-### Health Check
-- `GET /api/health` - Estado del servidor
-
-## 💾 Ejemplo de Respuesta API
-
-### GET /api/horarios/grilla?carrera_id=1&anio=1&cuatrimestre=1
-
-```json
-{
-  "success": true,
-  "data": {
-    "Lunes": {
-      "08:00": {
-        "materia": "Análisis Matemático I",
-        "codigo": "AM1",
-        "aula": "A101",
-        "profesor": "María López",
-        "tipo": "Teórica",
-        "hora_fin": "10:00"
-      },
-      "10:00": null
-    },
-    "Martes": {
-      "08:00": null
-    }
-  }
-}
-```
-
-## 🎨 Tecnologías Utilizadas
-
-### Frontend
-- **React 18** - Framework de UI
-- **Tailwind CSS** - Framework de estilos
-- **Lucide React** - Iconos
-- **Axios** - Cliente HTTP
-- **jsPDF** - Generación de PDFs
-- **xlsx** - Exportación Excel
-
-### Backend
-- **Node.js** - Runtime JavaScript
-- **Express** - Framework web
-- **MySQL** - Base de datos
-- **mysql2** - Driver MySQL
-- **cors** - CORS middleware
-- **helmet** - Seguridad
-- **dotenv** - Variables de entorno
-
-## 🚀 Funcionalidades Implementadas
-
-✅ **Selectores de filtro**: Carrera, Año, Cuatrimestre  
-✅ **Grilla semanal**: Vista de tabla Lunes a Sábado  
-✅ **Información completa**: Materia, Aula, Profesor, Tipo  
-✅ **Buscador avanzado**: Por materia y profesor  
-✅ **Exportación múltiple**: PDF, Excel, JSON  
-✅ **Materias favoritas**: Sistema de bookmarks local  
-✅ **Modo oscuro/claro**: Toggle de tema  
-✅ **Diseño responsive**: Adaptable a móviles  
-✅ **Indicadores visuales**: Colores por tipo de clase  
-
-## 📱 Uso de la Aplicación
-
-1. **Seleccionar filtros**: Elegir carrera, año y cuatrimestre
-2. **Ver horarios**: Click en "Ver Horarios" para cargar la grilla
-3. **Buscar**: Usar el botón de búsqueda para encontrar materias/profesores
-4. **Exportar**: Descargar horarios en PDF, Excel o JSON
-5. **Favoritos**: Marcar materias favoritas para acceso rápido
-6. **Tema**: Cambiar entre modo claro y oscuro
-
-## 🔧 Scripts Disponibles
-
-### Backend
-```bash
-npm start      # Iniciar servidor producción
-npm run dev    # Iniciar servidor desarrollo (nodemon)
-```
-
-### Frontend
-```bash
-npm start      # Iniciar desarrollo
-npm run build  # Build para producción
-npm test       # Ejecutar tests
-```
-
-## 🗄️ Esquema de Base de Datos
-
-### Tablas Principales
-- **carreras**: Información de carreras universitarias
-- **profesores**: Datos de docentes
-- **aulas**: Espacios físicos y equipamiento
-- **materias**: Asignaturas por carrera y año
-- **horarios**: Programación de clases
-
-### Relaciones
-- `materias.carrera_id` → `carreras.id`
-- `horarios.materia_id` → `materias.id`
-- `horarios.profesor_id` → `profesores.id`
-- `horarios.aula_id` → `aulas.id`
-
-## 🎯 Próximas Mejoras
-
-- [ ] Autenticación de usuarios
-- [ ] Panel de administración
-- [ ] Notificaciones de cambios
-- [ ] Integración con calendario
-- [ ] App móvil nativa
-- [ ] Sistema de comentarios
-- [ ] Estadísticas de uso
-
-## 📄 Licencia
-
-MIT License - Libre para uso educativo y comercial.
-
-## 👨‍💻 Desarrollado por
-
-Sistema de Aulero Universitario - Versión 1.0  
-Desarrollado con ❤️ usando React, Node.js y PostgreSQL

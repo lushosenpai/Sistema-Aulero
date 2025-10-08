@@ -144,3 +144,15 @@ dist/
 # Production builds
 frontend/build/
 backend/dist/
+
+# Project specific temporary files
+*.tmp
+*.bak
+temp_*
+test-*.html
+*_preview.txt
+verificar-*.ps1
+
+# Database dumps (keep only schema files)
+*.sql.backup
+dump*.sql
