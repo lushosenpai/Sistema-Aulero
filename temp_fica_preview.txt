@@ -1,0 +1,545 @@
+﻿
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(1, '1', 'AnÃ¡lisisÂMatemÃ¡ticoÂ1', '1', 1, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(2, '2', 'QuÃmicaÂGeneralÂeÂInorgÃ¡nicaÂA', '1', 1, '22-22', 
+'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(3, '3', 'IntroducciÃ³n a la IngenierÃa en Alimentos', '1', 1, 
+'22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(4, '4', 'FundamentosÂdeÂInformÃ¡tica', '1', 1, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(5, '5', 'ÃlgebraÂyÂGeometrÃaÂAnalÃtica', '1', 2, '22-22', 
+'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(6, '6', 'FÃsicaÂ1', '1', 2, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(7, '7', 'QuÃmicaÂGeneralÂeÂInorgÃ¡nicaÂB', '1', 2, '22-22', 
+'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(8, '8', 'AnÃ¡lisisÂMatemÃ¡ticoÂ2', '2', 1, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(9, '9', 'FÃsicaÂ2', '2', 1, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(10, '10', 'Sistemas de RepresentaciÃ³n', '2', 1, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(11, '11', 'BiologÃaÂGeneral', '2', 1, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(12, '12', 'MatemÃ¡ticasÂEspeciales', '2', 2, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(13, '13', 'ProbabilidadÂyÂEstadÃstica', '2', 2, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(14, '14', 'QuÃmicaÂOrgÃ¡nica', '2', 2, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(15, '15', 'TermodinÃ¡mica', '2', 2, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(16, '16', 'FisicoquÃmicaÂAplicada', '3', 1, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(17, '17', 'QuÃmicaÂAnalÃticaÂ1', '3', 1, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(18, '18', 'MÃ©todosÂNumÃ©ricos', '3', 1, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(19, '19', 'BalancesÂdeÂMateriaÂyÂEnergÃa', '3', 1, '22-22', 
+'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(20, '20', 'Propiedades y TecnologÃa de los Materiales', '3', 2, 
+'22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(21, '21', 'QuÃmicaÂAnalÃticaÂ2', '3', 2, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(22, '22', 'QuÃmicaÂBiolÃ³gicaÂdeÂAlimentos', '3', 2, '22-22', 
+'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(23, '23', 'MicrobiologÃaÂGeneral', '3', 2, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(24, '24', 'AcreditaciÃ³n FormaciÃ³n humanÃstica y social', '', 
+0, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(25, '25', 'AcreditaciÃ³n de InglÃ©s', '', 0, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(26, '26', 'Operaciones de Transporte de cantidad de movimiento', 
+'4', 1, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(27, '27', 'Higiene, Seguridad y GestiÃ³n Ambiental', '4', 1, 
+'22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(28, '28', 'BromatologÃa', '4', 1, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(29, '29', 'EconomÃa y OrganizaciÃ³n Industrial', '4', 1, 
+'22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(30, '30', 'PreservaciÃ³n de los Alimentos', '4', 2, '22-22', 
+'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(31, '31', 'MicrobiologÃa Industrial', '4', 2, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(32, '32', 'Operaciones de Transferencia de energÃa', '4', 2, 
+'22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(33, '33', 'TecnologÃa de los Alimentos', '5', 1, '22-22', 'IAL', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(34, '34', 'Operaciones de Transferencia de materia', '5', 1, 
+'22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(35, '35', 'TecnologÃaÂdeÂlos Servicios Industriales', '5', 1, 
+'22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(36, '36', 'Proyecto Industrial', '5', 2, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(37, '37', 'DinÃ¡mica y Control de Procesos', '5', 2, '22-22', 
+'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(38, '38', 'GestiÃ³n de Calidad en la Industria Alimentaria', 
+'5', 2, '22-22', 'IAL', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(39, '1', 'BiologÃa Celular', '1', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(40, '2', 'IntroducciÃ³n a la AgronomÃa', '1', 1, '01-24', 
+'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(41, '3', 'MatemÃ¡tica', '1', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(42, '4', 'QuÃmica General e InorgÃ¡nica', '1', 1, '01-24', 
+'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(43, '5', 'FÃsica', '1', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(44, '6', 'Fundamentos de InformÃ¡tica', '1', 2, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(45, '7', 'MorfologÃa Vegetal', '1', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(46, '8', 'QuÃmica OrgÃ¡nica', '1', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(47, '9', 'AgrometeorologÃa', '2', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(48, '10', 'BiometrÃa y DiseÃ±o Experimental', '2', 1, '01-24', 
+'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(49, '11', 'BotÃ¡nica SistemÃ¡tica', '2', 1, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(50, '12', 'QuÃmica BiolÃ³gica', '2', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(51, '13', 'FisiologÃa Vegetal', '2', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(52, '14', 'InglÃ©s', '2', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(53, '15', 'MicrobiologÃa General y AgrÃcola', '2', 2, '01-24', 
+'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(54, '16', 'QuÃmica AgrÃcola', '2', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(55, '17', 'TopografÃa AgrÃcola', '2', 2, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(56, '18', 'EcologÃa', '3', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(57, '19', 'EdafologÃa', '3', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(58, '20', 'GenÃ©tica', '3', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(59, '21', 'Maquinaria AgrÃcola', '3', 1, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(60, '22', 'Malezas(1)', '3', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(61, '23', 'Manejo y ConservaciÃ³n de Suelos', '3', 2, '01-24', 
+'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(62, '24', 'Mejoramiento GenÃ©tico Vegetal', '3', 2, '01-24', 
+'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(63, '25', 'ZoologÃa AgrÃcola(2)', '3', 2, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(64, '26', 'FitopatologÃa(3)', '3', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(65, '27', 'Zootecnia General', '3', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(66, '28', 'Forrajes', '4', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(67, '29', 'HidrologÃa AgrÃcola', '4', 1, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(68, '30', 'MetodologÃa de la InvestigaciÃ³n BiolÃ³gica 
+Aplicada', '4', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(69, '31', 'Nodo de IntegraciÃ³n I', '4', 1, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(70, '32', 'TerapÃ©utica Vegetal', '4', 1, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(71, '33', 'Fruticultura', '4', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(72, '34', 'Horticultura(4)', '4', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(73, '35', 'NutriciÃ³n Animal', '4', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(74, '36', 'Pastizales Naturales', '4', 2, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(75, '37', 'ProtecciÃ³n Vegetal(5)', '4', 2, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(76, '38', 'Cereales y Oleaginosas', '', 0, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(77, '39', 'EconomÃa Agraria', '5', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(78, '40', 'ExtensiÃ³n Rural', '5', 1, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(79, '41', 'PolÃtica y LegislaciÃ³n Agraria', '5', 1, '01-24', 
+'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(80, '42', 'ProducciÃ³n Animal I', '5', 1, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(81, '43', 'AdministraciÃ³n Rural', '5', 2, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(82, '44', 'DasonomÃa', '5', 2, '01-24', 'IAGR', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(83, '45', 'Nodo de IntegraciÃ³n II', '5', 2, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(84, '46', 'ProducciÃ³n Animal II', '5', 2, '01-24', 'IAGR', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(85, '1', 'IntroducciÃ³n a la IngenierÃa', '1', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(86, '2', 'AnÃ¡lisis MatemÃ¡tico 1', '1', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(87, '3', 'QuÃmica General Aplicada', '1', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(88, '4', 'Fundamentos de InformÃ¡tica', '1', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(89, '5', 'Ãlgebra y GeometrÃa AnalÃtica', '1', 2, '23-22', 
+'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(90, '6', 'ProgramaciÃ³n informÃ¡tica', '1', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(91, '7', 'FÃsica 1', '1', 2, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(92, '8', 'AnÃ¡lisis MatemÃ¡tico 2', '2', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(93, '9', 'FÃsica 2', '2', 1, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(94, '10', 'Sistemas de RepresentaciÃ³n', '2', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(95, '11', 'Probabilidad y EstadÃstica', '2', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(96, '12', 'FÃsica de los Semiconductores', '2', 2, '23-22', 
+'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(97, '13', 'MatemÃ¡ticas Especiales', '2', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(98, '14', 'SeÃ±ales y Sistemas', '3', 1, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(99, '15', 'Campos ElectromagnÃ©ticos y medios de transmisiÃ³n', 
+'3', 1, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(100, '16', 'CÃ¡lculo NumÃ©rico', '3', 1, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(101, '17', 'Electrotecnia', '3', 1, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(102, '18', 'TecnologÃa ElectrÃ³nica', '3', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(103, '19', 'TeorÃa de los Circuitos', '3', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(104, '20', 'ElectrÃ³nica AnalÃ³gica 1', '3', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(105, '21', 'MÃ¡quinas ElÃ©ctricas', '3', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(106, '22', 'FormaciÃ³n HumanÃstica y Social', '', 0, '23-22', 
+'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(107, '23', 'AcreditaciÃ³n de InglÃ©s', '', 0, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(108, '24', 'Mediciones ElectrÃ³nicas', '4', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(109, '25', 'ElectrÃ³nica Digital 1', '4', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(110, '26', 'Sistemas de Control', '4', 1, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(111, '27', 'ElectrÃ³nica AnalÃ³gica 2', '4', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(112, '28', 'ElectrÃ³nica Digital 2', '4', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(113, '29', 'ElectrÃ³nica de Potencia', '4', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(114, '30', 'OrganizaciÃ³n de Empresas y LegislaciÃ³n Laboral', 
+'4', 2, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(115, '31', 'Procesamiento Digital de SeÃ±ales', '5', 1, '23-22', 
+'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(116, '32', 'Instalaciones ElÃ©ctricas', '5', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(117, '33', 'GestiÃ³n de la Calidad', '5', 1, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(118, '34', 'Higiene, Seguridad Industrial y GestiÃ³n Ambiental', 
+'5', 2, '23-22', 'IE', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(119, '35', 'Sistemas de Comunicaciones', '5', 2, '23-22', 'IE', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(120, '1', 'IntroducciÃ³n a la IngenierÃa', '1', 1, '25-22', 
+'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(121, '2', 'AnÃ¡lisis MatemÃ¡tico 1', '1', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(122, '3', 'QuÃmica General Aplicada', '1', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(123, '4', 'Fundamentos de InformÃ¡tica', '1', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(124, '5', 'Ãlgebra y GeometrÃa AnalÃtica', '1', 2, '25-22', 
+'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(125, '6', 'FÃsica 1', '1', 2, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(126, '7', 'Sistemas de RepresentaciÃ³n', '1', 2, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(127, '8', 'AnÃ¡lisis MatemÃ¡tico 2', '2', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(128, '9', 'FÃsica 2', '2', 1, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(129, '10', 'EstÃ¡tica', '2', 1, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(130, '11', 'Probabilidad y EstadÃstica', '2', 2, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(131, '12', 'ProgramaciÃ³n y CÃ¡lculo NumÃ©rico', '2', 2, 
+'25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(132, '13', 'MatemÃ¡ticas Especiales', '2', 2, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(133, '14', 'Sistemas de RepresentaciÃ³n Avanzado', '2', 2, 
+'25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(134, '15', 'Electrotecnia', '3', 1, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(135, '16', 'TermodinÃ¡mica', '3', 1, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(136, '17', 'Resistencia de Materiales', '3', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(137, '18', 'Ciencias de los Materiales', '3', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(138, '19', 'Laboratorio de Mediciones ElÃ©ctricas', '3', 2, 
+'25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(139, '20', 'MecÃ¡nica Racional', '3', 2, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(140, '21', 'MÃ¡quinas ElÃ©ctricas', '3', 2, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(141, '22', 'Higiene y Seguridad Industrial y GestiÃ³n 
+Ambiental', '3', 2, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(142, '23', 'FormaciÃ³n HumanÃstica y Social', '3', 2, '25-22', 
+'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(143, '24', 'AcreditaciÃ³n de InglÃ©s', '', 0, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(144, '25', 'MecÃ¡nica de los Fluidos', '4', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(145, '26', 'Instalaciones ElÃ©ctricas', '4', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(146, '27', 'ElectrÃ³nica 1', '4', 1, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(147, '28', 'Mecanismos y Elementos de MÃ¡quinas', '4', 1, 
+'25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(148, '29', 'MÃ¡quinas TÃ©rmicas', '4', 2, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(149, '30', 'ElectrÃ³nica 2', '4', 2, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(150, '31', 'Sistemas de Control', '4', 2, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(151, '32', 'GestiÃ³n de la Calidad', '5', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(152, '33', 'MÃ¡quinas HidrÃ¡ulicas', '5', 1, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(153, '34', 'GeneraciÃ³n, TransmisiÃ³n y DistribuciÃ³n de la 
+EnergÃa ElÃ©ctrica', '5', 1, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(154, '35', 'OrganizaciÃ³n Industrial, EconomÃa y LegislaciÃ³n', 
+'5', 2, '25-22', 'IEM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(155, '36', 'TecnologÃa MecÃ¡nica', '5', 2, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(156, '37', 'GestiÃ³n del Mantenimiento', '5', 2, '25-22', 'IEM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(157, '1', 'IntroducciÃ³nÂaÂlaÂIngenierÃa', '1', 1, '20-22', 
+'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(158, '2', 'AnÃ¡lisisÂMatemÃ¡ticoÂ1', '1', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(159, '3', 'QuÃmicaÂGeneralÂAplicada', '1', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(160, '4', 'Fundamentos de InformÃ¡tica', '1', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(161, '5', 'ÃlgebraÂyÂGeometrÃaÂAnalÃtica', '1', 2, '20-22', 
+'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(162, '6', 'FÃsicaÂ1', '1', 2, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(163, '7', 'EconomÃa', '1', 2, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(164, '8', 'OrganizaciÃ³nÂyÂAdministraciÃ³n', '2', 1, '20-22', 
+'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(165, '9', 'AnÃ¡lisisÂMatemÃ¡ticoÂ2', '2', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(166, '10', 'FÃsicaÂ2', '2', 1, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(167, '11', 'Sistemas de RepresentaciÃ³n', '2', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(168, '12', 'Electrotecnia', '2', 2, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(169, '13', 'Sistemas InformÃ¡ticos', '2', 2, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(170, '14', 'ProbabilidadÂyÂEstadÃstica', '2', 2, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(171, '15', 'EstÃ¡ticaÂyÂResistenciaÂdeÂMateriales', '2', 2, 
+'20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(172, '16', 'MecÃ¡nica de los Fluidos', '3', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(173, '17', 'TermodinÃ¡mica', '3', 1, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(174, '18', 'CienciaÂdeÂlosÂMateriales', '3', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(175, '19', 'AnÃ¡lisisÂAmbiental', '3', 1, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(176, '20', 'ComercializaciÃ³n', '3', 2, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(177, '21', 'Costos Industriales', '3', 2, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(178, '22', 'ComportamientoÂOrganizacional', '3', 2, '20-22', 
+'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(179, '23', 'HigieneÂyÂSeguridadÂIndustrial', '3', 2, '20-22', 
+'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(180, '24', 'FormaciÃ³n HumanÃstica y Social', '3', 2, '20-22', 
+'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(181, '25', 'AcreditaciÃ³n de InglÃ©s', '', 0, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(182, '26', 'GestiÃ³n de la Calidad', '4', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(183, '27', 'InvestigaciÃ³n Operativa', '4', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(184, '28', 'ElectrÃ³nica BÃ¡sica', '4', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(185, '29', 'Mecanismos y Elementos de MÃ¡quinas', '4', 1, 
+'20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(186, '30', 'OrganizaciÃ³n Industrial', '4', 2, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(187, '31', 'TecnologÃa de FabricaciÃ³n', '4', 2, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(188, '32', 'LegislaciÃ³n', '4', 2, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(189, '33', 'LogÃstica', '4', 2, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(190, '34', 'ObtenciÃ³n y procesamiento de datos', '5', 1, 
+'20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(191, '35', 'GestiÃ³n del Capital Humano', '5', 1, '20-22', 'II', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(192, '36', 'Instalaciones TermomecÃ¡nicas e Industriales', '5', 
+1, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(193, '37', 'Lean Manufacturing - Manufactura esbelta', '5', 1, 
+'20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(194, '38', 'EvaluaciÃ³n de Proyectos de InversiÃ³n', '5', 2, 
+'20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(195, '39', 'Mercadotecnia', '5', 2, '20-22', 'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(196, '40', 'AdministraciÃ³n de Operaciones', '5', 2, '20-22', 
+'II', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(197, '1', 'IntroducciÃ³n a la IngenierÃa', '1', 1, '19-22', 
+'IM', 'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(198, '2', 'AnÃ¡lisis MatemÃ¡tico 1', '1', 1, '19-22', 'IM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(199, '3', 'QuÃmica General Aplicada', '1', 1, '19-22', 'IM', 
+'FICA');
+INSERT INTO `FICA_asignaturas` (`id_asignatura`, `numasignatura`, `nombre`, `anioacademico`, `cuatrimestre`, 
+`plan`, `carrera`, `unidadacademica`) VALUES(200, '4', 'Fundamentos de InformÃ¡tica', '1', 1, '19-22', 'IM', 
+'FICA');
+
+

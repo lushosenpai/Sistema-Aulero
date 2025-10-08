@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Integración DATI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .success {
+            border-left: 4px solid #28a745;
+        }
+        .error {
+            border-left: 4px solid #dc3545;
+        }
+        .info {
+            border-left: 4px solid #17a2b8;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.active {
+            background: #28a745;
+            color: white;
+        }
+        .status.inactive {
+            background: #dc3545;
+            color: white;
+        }
+        pre {
+            margin: 10px 0 0 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test de Integración DATI</h1>
+        <p class="subtitle">Prueba completa del sistema híbrido de autenticación</p>
+
+        <!-- TEST 1 -->
+        <div class="test-section">
+            <h3><span class="step-number">1</span>Verificar Estado del Backend</h3>
+            <button onclick="testBackendHealth()">✅ Verificar Backend</button>
+            <div id="result-health" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- TEST 2 -->
+        <div class="test-section">
+            <h3><span class="step-number">2</span>Verificar Sesión DATI Actual</h3>
+            <button onclick="checkDatiSession()">🔍 Verificar Sesión</button>
+            <div id="result-check" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- TEST 3 -->
+        <div class="test-section">
+            <h3><span class="step-number">3</span>Crear Sesión de Prueba</h3>
+            <button onclick="createTestSession()">🎭 Crear Sesión DATI</button>
+            <div id="result-create" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- TEST 4 -->
+        <div class="test-section">
+            <h3><span class="step-number">4</span>Verificar Sesión Después de Crear</h3>
+            <button onclick="checkAfterCreate()">🔄 Re-verificar Sesión</button>
+            <div id="result-after" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- TEST 5 -->
+        <div class="test-section">
+            <h3><span class="step-number">5</span>Prueba Completa del Flujo</h3>
+            <button onclick="runFullTest()">🚀 Ejecutar Test Completo</button>
+            <button onclick="clearResults()">🗑️ Limpiar Resultados</button>
+            <div id="result-full" class="result" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+
+        function showResult(elementId, data, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = `result ${type}`;
+            
+            if (typeof data === 'object') {
+                element.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } else {
+                element.innerHTML = `<pre>${data}</pre>`;
+            }
+        }
+
+        async function testBackendHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                showResult('result-health', data, 'success');
+            } catch (error) {
+                showResult('result-health', {error: error.message}, 'error');
+            }
+        }
+
+        async function checkDatiSession() {
+            try {
+                const response = await fetch(`${API_BASE}/dati/check-session`, {
+                    credentials: 'include' // ⚠️ IMPORTANTE: enviar cookies
+                });
+                const data = await response.json();
+                
+                const type = data.authenticated ? 'success' : 'info';
+                showResult('result-check', {
+                    ...data,
+                    nota: '⚠️ credentials: include está activo'
+                }, type);
+            } catch (error) {
+                showResult('result-check', {error: error.message}, 'error');
+            }
+        }
+
+        async function createTestSession() {
+            try {
+                const response = await fetch(`${API_BASE}/dati/create-test-session`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                showResult('result-create', data, 'success');
+                
+                // Auto-verificar después de 1 segundo
+                setTimeout(() => {
+                    checkAfterCreate();
+                }, 1000);
+            } catch (error) {
+                showResult('result-create', {error: error.message}, 'error');
+            }
+        }
+
+        async function checkAfterCreate() {
+            try {
+                const response = await fetch(`${API_BASE}/dati/check-session`, {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.authenticated && data.data && data.data.user) {
+                    showResult('result-after', {
+                        '✅ ÉXITO': 'Sesión DATI detectada correctamente',
+                        usuario: data.data.user.nombre + ' ' + data.data.user.apellido,
+                        email: data.data.user.email,
+                        rol: data.data.user.rol,
+                        roles_dati: data.data.user.roles_dati,
+                        token: data.data.token ? 'JWT Token generado ✅' : 'No token',
+                        from_dati: data.data.user.from_dati
+                    }, 'success');
+                } else {
+                    showResult('result-after', {
+                        '⚠️ ADVERTENCIA': 'No se detectó sesión DATI',
+                        ...data
+                    }, 'error');
+                }
+            } catch (error) {
+                showResult('result-after', {error: error.message}, 'error');
+            }
+        }
+
+        async function runFullTest() {
+            const resultDiv = document.getElementById('result-full');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result info';
+            resultDiv.innerHTML = '<pre>Ejecutando pruebas...\n\n</pre>';
+
+            const log = (msg) => {
+                resultDiv.innerHTML += msg + '\n';
+                resultDiv.scrollTop = resultDiv.scrollHeight;
+            };
+
+            try {
+                // Test 1: Backend Health
+                log('📍 Test 1: Verificando backend...');
+                const health = await fetch(`${API_BASE}/health`);
+                const healthData = await health.json();
+                log(`✅ Backend OK: ${healthData.message}\n`);
+
+                // Test 2: Check sin sesión
+                log('📍 Test 2: Verificando sesión sin crear...');
+                const check1 = await fetch(`${API_BASE}/dati/check-session`, {
+                    credentials: 'include'
+                });
+                const check1Data = await check1.json();
+                log(`✅ Respuesta: ${check1Data.authenticated ? 'Autenticado' : 'No autenticado'}\n`);
+
+                // Test 3: Crear sesión
+                log('📍 Test 3: Creando sesión de prueba...');
+                const create = await fetch(`${API_BASE}/dati/create-test-session`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                const createData = await create.json();
+                log(`✅ Sesión creada: ${createData.data.session_id}\n`);
+
+                // Test 4: Verificar sesión creada
+                log('📍 Test 4: Verificando sesión después de crear...');
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                const check2 = await fetch(`${API_BASE}/dati/check-session`, {
+                    credentials: 'include'
+                });
+                const check2Data = await check2.json();
+
+                if (check2Data.authenticated && check2Data.data) {
+                    log(`✅ ¡ÉXITO! Usuario autenticado:`);
+                    log(`   - Nombre: ${check2Data.data.user.nombre} ${check2Data.data.user.apellido}`);
+                    log(`   - Email: ${check2Data.data.user.email}`);
+                    log(`   - Rol: ${check2Data.data.user.rol}`);
+                    log(`   - Token JWT: ${check2Data.data.token ? '✅ Generado' : '❌ No generado'}`);
+                    log(`   - From DATI: ${check2Data.data.user.from_dati ? '✅ Sí' : '❌ No'}\n`);
+                    
+                    log('🎉 PRUEBA COMPLETA EXITOSA');
+                    log('═══════════════════════════════════════');
+                    log('La integración DATI está funcionando correctamente.');
+                    log('El sistema puede detectar sesiones PHP y generar tokens JWT.');
+                    
+                    resultDiv.className = 'result success';
+                } else {
+                    log(`⚠️ PROBLEMA: No se detectó sesión después de crear`);
+                    log(`Respuesta: ${JSON.stringify(check2Data, null, 2)}`);
+                    resultDiv.className = 'result error';
+                }
+
+            } catch (error) {
+                log(`\n❌ ERROR: ${error.message}`);
+                resultDiv.className = 'result error';
+            }
+        }
+
+        function clearResults() {
+            const results = document.querySelectorAll('.result');
+            results.forEach(r => r.style.display = 'none');
+        }
+
+        // Auto-test al cargar
+        window.addEventListener('load', () => {
+            console.log('🧪 Test DATI cargado');
+            console.log('API Base:', API_BASE);
+        });
+    </script>
+</body>
+</html>

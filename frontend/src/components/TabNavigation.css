@@ -1,0 +1,181 @@
+/* TabNavigation.css - Modern Tab Navigation */
+
+.tab-navigation {
+  background: var(--header-bg, #ffffff);
+  border-bottom: 1px solid var(--header-border, #e5e7eb);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+
+.tab-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.tab-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  color: var(--text-secondary, #6b7280);
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  min-height: 60px;
+}
+
+.tab-item:hover {
+  background: rgba(59, 130, 246, 0.05);
+  color: var(--accent, #3b82f6);
+  transform: translateY(-1px);
+}
+
+.tab-item.active {
+  background: var(--accent, #3b82f6);
+  color: white;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.tab-item.active:hover {
+  background: var(--accent-hover, #2563eb);
+  transform: translateY(-1px);
+}
+
+.tab-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tab-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.tab-label {
+  font-weight: 500;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: white;
+  border-radius: 2px 2px 0 0;
+}
+
+.tab-info {
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(59, 130, 246, 0.1);
+  background: rgba(59, 130, 246, 0.02);
+}
+
+.tab-description {
+  font-size: 0.75rem;
+  color: var(--text-muted, #9ca3af);
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tab-container {
+    padding: 0 1rem;
+  }
+  
+  .tab-item {
+    padding: 0.75rem 1rem;
+    min-height: 50px;
+  }
+  
+  .tab-label {
+    display: none;
+  }
+  
+  .tab-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .tab-info {
+    padding: 0.5rem 0;
+  }
+  
+  .tab-description {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tab-container {
+    padding: 0 0.75rem;
+  }
+  
+  .tab-item {
+    padding: 0.5rem 0.75rem;
+    min-height: 44px;
+  }
+  
+  .tab-list {
+    gap: 0.125rem;
+  }
+}
+
+/* Dark mode support */
+.dark .tab-navigation {
+  --header-bg: #1f2937;
+  --header-border: #374151;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .tab-item {
+    transition: none;
+  }
+}
+
+.tab-item:focus {
+  outline: 2px solid var(--accent, #3b82f6);
+  outline-offset: 2px;
+}
+
+/* Animation for active state */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-indicator {
+  animation: slideIn 0.2s ease-out;
+}

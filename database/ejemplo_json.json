@@ -1,0 +1,207 @@
+{
+  "grilla_ejemplo": {
+    "carrera": "Ingeniería en Sistemas",
+    "anio": 1,
+    "cuatrimestre": 1,
+    "horarios": {
+      "Lunes": {
+        "08:00": {
+          "materia": "Análisis Matemático I",
+          "codigo": "AM1",
+          "aula": "A101",
+          "profesor": "María López",
+          "tipo": "Teórica",
+          "hora_fin": "10:00"
+        },
+        "10:00": {
+          "materia": "Álgebra y Geometría Analítica",
+          "codigo": "AGA",
+          "aula": "A102",
+          "profesor": "María López",
+          "tipo": "Teórica",
+          "hora_fin": "12:00"
+        },
+        "14:00": {
+          "materia": "Arquitectura de Computadoras I",
+          "codigo": "AC1",
+          "aula": "B101",
+          "profesor": "Juan Pérez",
+          "tipo": "Teórica",
+          "hora_fin": "16:00"
+        },
+        "16:00": null,
+        "18:00": null,
+        "20:00": null
+      },
+      "Martes": {
+        "08:00": {
+          "materia": "Algoritmos y Estructuras de Datos",
+          "codigo": "AED",
+          "aula": "B102",
+          "profesor": "Juan Pérez",
+          "tipo": "Teórica",
+          "hora_fin": "10:00"
+        },
+        "10:00": null,
+        "14:00": {
+          "materia": "Sistemas y Organizaciones",
+          "codigo": "SYO",
+          "aula": "A201",
+          "profesor": "Carlos González",
+          "tipo": "Teórica",
+          "hora_fin": "16:00"
+        },
+        "16:00": null,
+        "18:00": null,
+        "20:00": null
+      },
+      "Miércoles": {
+        "08:00": {
+          "materia": "Análisis Matemático I",
+          "codigo": "AM1",
+          "aula": "A101",
+          "profesor": "María López",
+          "tipo": "Teórica",
+          "hora_fin": "10:00"
+        },
+        "10:00": {
+          "materia": "Álgebra y Geometría Analítica",
+          "codigo": "AGA",
+          "aula": "A102",
+          "profesor": "María López",
+          "tipo": "Teórica",
+          "hora_fin": "12:00"
+        },
+        "14:00": {
+          "materia": "Arquitectura de Computadoras I",
+          "codigo": "AC1",
+          "aula": "B101",
+          "profesor": "Juan Pérez",
+          "tipo": "Práctica",
+          "hora_fin": "16:00"
+        },
+        "16:00": null,
+        "18:00": null,
+        "20:00": null
+      },
+      "Jueves": {
+        "08:00": {
+          "materia": "Algoritmos y Estructuras de Datos",
+          "codigo": "AED",
+          "aula": "B102",
+          "profesor": "Juan Pérez",
+          "tipo": "Práctica",
+          "hora_fin": "10:00"
+        },
+        "10:00": null,
+        "14:00": {
+          "materia": "Sistemas y Organizaciones",
+          "codigo": "SYO",
+          "aula": "A201",
+          "profesor": "Carlos González",
+          "tipo": "Seminario",
+          "hora_fin": "16:00"
+        },
+        "16:00": null,
+        "18:00": null,
+        "20:00": null
+      },
+      "Viernes": {
+        "08:00": {
+          "materia": "Análisis Matemático I",
+          "codigo": "AM1",
+          "aula": "A101",
+          "profesor": "María López",
+          "tipo": "Práctica",
+          "hora_fin": "10:00"
+        },
+        "10:00": {
+          "materia": "Álgebra y Geometría Analítica",
+          "codigo": "AGA",
+          "aula": "A102",
+          "profesor": "María López",
+          "tipo": "Práctica",
+          "hora_fin": "12:00"
+        },
+        "14:00": {
+          "materia": "Arquitectura de Computadoras I",
+          "codigo": "AC1",
+          "aula": "B102",
+          "profesor": "Juan Pérez",
+          "tipo": "Laboratorio",
+          "hora_fin": "16:00"
+        },
+        "16:00": null,
+        "18:00": null,
+        "20:00": null
+      },
+      "Sábado": {
+        "08:00": {
+          "materia": "Algoritmos y Estructuras de Datos",
+          "codigo": "AED",
+          "aula": "B102",
+          "profesor": "Juan Pérez",
+          "tipo": "Laboratorio",
+          "hora_fin": "10:00"
+        },
+        "10:00": null,
+        "14:00": null,
+        "16:00": null,
+        "18:00": null,
+        "20:00": null
+      }
+    }
+  },
+  "carreras_ejemplo": [
+    {
+      "id": 1,
+      "nombre": "Ingeniería en Sistemas",
+      "codigo": "IS",
+      "duracion_anios": 5,
+      "facultad": "Facultad de Ingeniería"
+    },
+    {
+      "id": 2,
+      "nombre": "Licenciatura en Administración",
+      "codigo": "LA",
+      "duracion_anios": 4,
+      "facultad": "Facultad de Ciencias Económicas"
+    },
+    {
+      "id": 3,
+      "nombre": "Medicina",
+      "codigo": "MED",
+      "duracion_anios": 6,
+      "facultad": "Facultad de Medicina"
+    }
+  ],
+  "materias_ejemplo": [
+    {
+      "id": 1,
+      "nombre": "Análisis Matemático I",
+      "codigo": "AM1",
+      "anio": 1,
+      "cuatrimestre": 1,
+      "horas_semanales": 6,
+      "carrera_nombre": "Ingeniería en Sistemas"
+    },
+    {
+      "id": 2,
+      "nombre": "Álgebra y Geometría Analítica",
+      "codigo": "AGA",
+      "anio": 1,
+      "cuatrimestre": 1,
+      "horas_semanales": 6,
+      "carrera_nombre": "Ingeniería en Sistemas"
+    },
+    {
+      "id": 17,
+      "nombre": "Introducción a la Administración",
+      "codigo": "IA",
+      "anio": 1,
+      "cuatrimestre": 1,
+      "horas_semanales": 4,
+      "carrera_nombre": "Licenciatura en Administración"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "sistema-aulero-universitario",
+  "version": "1.0.0",
+  "description": "Sistema completo de consulta de horarios universitarios",
+  "main": "backend/server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "setup": "npm run install:all && npm run setup:db",
+    "setup:db": "echo \"Por favor ejecutar manualmente: psql -U postgres -d sistema_aulero -f database/schema.sql && psql -U postgres -d sistema_aulero -f database/sample_data.sql\"",
+    "test": "echo \"No tests specified\""
+  },
+  "keywords": [
+    "universidad",
+    "horarios",
+    "aulero",
+    "react",
+    "nodejs",
+    "postgresql"
+  ],
+  "author": "Sistema Aulero Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/sistema-aulero.git"
+  }
+}

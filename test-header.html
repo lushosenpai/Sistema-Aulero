@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Header Layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f3f4f6;
+        }
+
+        .modern-header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .logo-container {
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .brand-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .action-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .user-menu {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .user-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-btn:hover {
+            border-color: #3b82f6;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.125rem;
+        }
+
+        .user-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                height: 70px;
+            }
+
+            .logo-container {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .brand-title {
+                font-size: 1.125rem;
+            }
+
+            .brand-subtitle {
+                font-size: 0.65rem;
+            }
+
+            .action-btn span {
+                display: none;
+            }
+
+            .user-info {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="modern-header">
+        <div class="header-content">
+            <!-- Logo & Brand -->
+            <div class="logo-brand">
+                <div class="logo-container">
+                    🏛️
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">Sistema Aulero</div>
+                    <div class="brand-subtitle">UNSL - Gestión de Horarios</div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="header-actions">
+                <!-- Quick Actions -->
+                <button class="action-btn">
+                    🔍 <span>Buscar</span>
+                </button>
+                <button class="action-btn">
+                    ❤️ <span>Favoritos</span>
+                </button>
+                <button class="action-btn">
+                    📥 <span>Exportar</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button class="theme-toggle">
+                    🌙
+                </button>
+
+                <!-- User Menu -->
+                <div class="user-menu">
+                    <button class="user-btn">
+                        <div class="user-avatar">J</div>
+                        <div class="user-info">
+                            <div class="user-name">Juan Pérez</div>
+                            <div class="user-role">Docente</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="card">
+            <h2 style="margin-bottom: 1rem; color: #111827;">Test de Layout del Header</h2>
+            <p style="color: #6b7280; line-height: 1.6;">
+                Este es un test simple para verificar que el header no tenga elementos superpuestos.
+                Todos los botones deben estar alineados horizontalmente sin superponerse.
+            </p>
+            <ul style="margin-top: 1rem; padding-left: 1.5rem; color: #6b7280; line-height: 1.8;">
+                <li>Logo UNSL a la izquierda</li>
+                <li>Título "Sistema Aulero" junto al logo</li>
+                <li>Botones de acción en el centro-derecha</li>
+                <li>Toggle dark/light mode</li>
+                <li>Avatar de usuario a la derecha</li>
+                <li>Sin superposiciones</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Toggle dark mode test
+        const themeToggle = document.querySelector('.theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.style.background = 
+                document.body.style.background === 'rgb(17, 24, 39)' 
+                    ? '#f3f4f6' 
+                    : '#111827';
+            themeToggle.textContent = themeToggle.textContent === '🌙' ? '☀️' : '🌙';
+        });
+    </script>
+</body>
+</html>

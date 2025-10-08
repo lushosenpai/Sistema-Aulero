@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Login Docente - Sistema Aulero UNSL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .container {
+            background: #0f3460;
+            color: #e8e8e8;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #667eea;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: #e8e8e8;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        /* Logo */
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo-light {
+            display: block;
+        }
+
+        .logo-dark {
+            display: none;
+        }
+
+        body.dark-mode .logo-light {
+            display: none;
+        }
+
+        body.dark-mode .logo-dark {
+            display: block;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        body.dark-mode h1 {
+            color: #e8e8e8;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        body.dark-mode .subtitle {
+            color: #b8b8b8;
+        }
+
+        .info {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .info {
+            background: #1a1a2e;
+        }
+
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        body.dark-mode .info h3 {
+            color: #e8e8e8;
+        }
+
+        .credential {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .credential:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.2);
+        }
+
+        body.dark-mode .credential {
+            background: #16213e;
+        }
+
+        body.dark-mode .credential:hover {
+            box-shadow: 0 3px 10px rgba(232, 232, 232, 0.1);
+        }
+
+        .label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        body.dark-mode .label {
+            color: #b8b8b8;
+        }
+
+        .value {
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+        }
+
+        body.dark-mode .value {
+            color: #88a0ff;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        body.dark-mode button {
+            background: #e8e8e8;
+            color: #0f3460;
+            box-shadow: 0 4px 15px rgba(232, 232, 232, 0.2);
+        }
+
+        body.dark-mode button:hover {
+            background: #ffffff;
+            box-shadow: 0 6px 20px rgba(232, 232, 232, 0.3);
+        }
+
+        .btn-secondary {
+            background: #28a745 !important;
+        }
+
+        .btn-secondary:hover {
+            background: #218838 !important;
+        }
+
+        body.dark-mode .btn-secondary {
+            background: #28a745 !important;
+            color: white !important;
+        }
+
+        body.dark-mode .btn-secondary:hover {
+            background: #218838 !important;
+        }
+
+        .loading {
+            display: none;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        body.dark-mode .spinner {
+            border: 3px solid #1a1a2e;
+            border-top: 3px solid #e8e8e8;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        body.dark-mode .success {
+            background: #1e4620;
+            color: #a8e6a8;
+            border: 2px solid #28a745;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        body.dark-mode .error {
+            background: #4a1a1a;
+            color: #ff9999;
+            border: 2px solid #dc3545;
+        }
+
+        .permissions {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .permissions {
+            background: #1a1a2e;
+        }
+
+        .permissions p {
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        body.dark-mode .permissions p {
+            color: #b8b8b8;
+        }
+
+        .permissions ul {
+            list-style: none;
+            text-align: left;
+            line-height: 2;
+        }
+
+        .permissions li {
+            color: #555;
+            padding-left: 5px;
+        }
+
+        body.dark-mode .permissions li {
+            color: #b8b8b8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            button {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+            <span id="theme-icon">🌙</span>
+        </button>
+
+        <!-- Logo UNSL -->
+        <div class="logo-container">
+            <img src="frontend/src/assets/images/UNSL_logo_letras-negras.png" 
+                 alt="UNSL Logo" 
+                 class="logo logo-light">
+            <img src="frontend/src/assets/images/UNSL_logo_letras-Blanco-360x203.png" 
+                 alt="UNSL Logo" 
+                 class="logo logo-dark">
+        </div>
+
+        <h1>🎓 Login Automático Docente</h1>
+        <p class="subtitle">Sistema de Gestión de Aulas - UNSL</p>
+        
+        <div class="info">
+            <h3>Credenciales de Docente</h3>
+            <div class="credential">
+                <span class="label">Email:</span>
+                <span class="value">juan.perez@docente.com</span>
+            </div>
+            <div class="credential">
+                <span class="label">Password:</span>
+                <span class="value">docente123</span>
+            </div>
+            <div class="credential">
+                <span class="label">Nombre:</span>
+                <span class="value">Juan Pérez</span>
+            </div>
+            <div class="credential">
+                <span class="label">Rol:</span>
+                <span class="value">Docente</span>
+            </div>
+        </div>
+
+        <button onclick="loginDocente()">🚀 Iniciar Sesión como Docente</button>
+        <button onclick="irAlSistema()" class="btn-secondary">🌐 Ir al Sistema</button>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Iniciando sesión...</p>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="permissions">
+            <p>📋 <strong>Permisos del Docente:</strong></p>
+            <ul>
+                <li>✅ Consultar horarios</li>
+                <li>✅ Gestionar reservas de aulas</li>
+                <li>✅ Subir horarios</li>
+                <li>❌ No tiene acceso a Dashboard</li>
+                <li>❌ No puede gestionar Aulas/Materias/Profesores</li>
+                <li>❌ No puede administrar usuarios</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Theme Management
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+            }
+        }
+
+        // Login Function
+        async function loginDocente() {
+            const loadingDiv = document.getElementById('loading');
+            const statusDiv = document.getElementById('status');
+            
+            // Mostrar loading
+            loadingDiv.style.display = 'block';
+            statusDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('http://localhost:3001/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'juan.perez@docente.com',
+                        password: 'docente123'
+                    })
+                });
+
+                const data = await response.json();
+
+                loadingDiv.style.display = 'none';
+
+                if (data.success) {
+                    // Guardar token y usuario en localStorage
+                    localStorage.setItem('token', data.data.token);
+                    localStorage.setItem('user', JSON.stringify(data.data.user));
+
+                    // Mostrar éxito
+                    statusDiv.className = 'status success';
+                    statusDiv.style.display = 'block';
+                    statusDiv.innerHTML = `
+                        <strong>✅ ¡Login Exitoso!</strong><br>
+                        Bienvenido ${data.data.user.nombre || 'Docente'}<br>
+                        Rol: ${data.data.user.rol}<br>
+                        <br>
+                        Redirigiendo al sistema en 2 segundos...
+                    `;
+
+                    // Redirigir después de 2 segundos
+                    setTimeout(() => {
+                        window.location.href = 'http://localhost:3000';
+                    }, 2000);
+                } else {
+                    throw new Error(data.error || 'Error al iniciar sesión');
+                }
+            } catch (error) {
+                loadingDiv.style.display = 'none';
+                statusDiv.className = 'status error';
+                statusDiv.style.display = 'block';
+                statusDiv.innerHTML = `
+                    <strong>❌ Error</strong><br>
+                    ${error.message}<br>
+                    <br>
+                    Verifica que el backend esté corriendo en el puerto 3001
+                `;
+            }
+        }
+
+        function irAlSistema() {
+            window.open('http://localhost:3000', '_blank');
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+            console.log('Página de auto-login cargada');
+            console.log('Click en "Iniciar Sesión" para continuar');
+        });
+    </script>
+</body>
+</html>
