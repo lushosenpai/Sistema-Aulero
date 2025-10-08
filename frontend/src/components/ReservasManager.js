@@ -7,13 +7,17 @@ import {
   Check, 
   X, 
   AlertCircle,
-  Filter
+  Filter,
+  BookOpen,
+  GraduationCap
 } from 'lucide-react';
 import apiService from '../services/api';
 
 const ReservasManager = () => {
   const [reservas, setReservas] = useState([]);
   const [aulas, setAulas] = useState([]);
+  const [carreras, setCarreras] = useState([]);
+  const [materias, setMaterias] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showForm, setShowForm] = useState(false);
@@ -22,16 +26,27 @@ const ReservasManager = () => {
   const [selectedEstado, setSelectedEstado] = useState('');
 
   // Estados del formulario
+  const [tipoReserva, setTipoReserva] = useState('cuatrimestre'); // 'cuatrimestre' o 'eventual'
   const [formData, setFormData] = useState({
+    tipo_reserva: 'cuatrimestre',
     aula_id: '',
     solicitante_nombre: '',
     solicitante_email: '',
     solicitante_telefono: '',
     motivo: '',
     descripcion: '',
-    fecha_reserva: '',
+    
+    // Para Préstamo Eventual
+    fecha_inicio: '',
+    fecha_fin: '',
     hora_inicio: '',
-    hora_fin: ''
+    hora_fin: '',
+    
+    // Para Reserva por Cuatrimestre
+    cuatrimestre: '',
+    anio: '',
+    asignatura_id: '',
+    carreras_ids: [] // Array de IDs de carreras (selección múltiple)
   });
 
   useEffect(() => {
@@ -40,15 +55,48 @@ const ReservasManager = () => {
 
   const loadData = async () => {
     try {
-      const [reservasRes, aulasRes] = await Promise.all([
+      const [reservasRes, aulasRes, carrerasRes] = await Promise.all([
         apiService.getReservas(),
-        apiService.getAulas()
+        apiService.getAulas(),
+        apiService.getCarreras()
       ]);
       setReservas(reservasRes.data || []);
       setAulas(aulasRes.data || []);
+      setCarreras(carrerasRes.data || []);
     } catch (error) {
       setError('Error al cargar datos');
       console.error('Error:', error);
+    }
+  };
+
+  // Cargar materias cuando se selecciona una carrera
+  const loadMaterias = async (carreraId) => {
+    try {
+      const response = await apiService.getMaterias({ carrera_id: carreraId });
+      setMaterias(response.data || []);
+    } catch (error) {
+      console.error('Error al cargar materias:', error);
+    }
+  };
+
+  // Manejar cambio en selección múltiple de carreras
+  const handleCarreraChange = (carreraId) => {
+    const currentCarreras = formData.carreras_ids || [];
+    let newCarreras;
+    
+    if (currentCarreras.includes(carreraId)) {
+      // Quitar carrera
+      newCarreras = currentCarreras.filter(id => id !== carreraId);
+    } else {
+      // Agregar carrera
+      newCarreras = [...currentCarreras, carreraId];
+    }
+    
+    setFormData({...formData, carreras_ids: newCarreras});
+    
+    // Cargar materias de la primera carrera seleccionada
+    if (newCarreras.length > 0) {
+      loadMaterias(newCarreras[0]);
     }
   };
 
@@ -76,27 +124,70 @@ const ReservasManager = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validaciones según tipo de reserva
+    if (tipoReserva === 'eventual') {
+      if (!formData.fecha_inicio || !formData.fecha_fin) {
+        setError('Debe especificar fecha de inicio y fin para préstamo eventual');
+        return;
+      }
+      if (new Date(formData.fecha_inicio) > new Date(formData.fecha_fin)) {
+        setError('La fecha de inicio no puede ser posterior a la fecha de fin');
+        return;
+      }
+    } else {
+      // Cuatrimestre
+      if (!formData.cuatrimestre || !formData.anio) {
+        setError('Debe especificar cuatrimestre y año');
+        return;
+      }
+      if (!formData.carreras_ids || formData.carreras_ids.length === 0) {
+        setError('Debe seleccionar al menos una carrera');
+        return;
+      }
+    }
+    
     try {
       setLoading(true);
-      await apiService.createReserva(formData);
+      setError(null);
+      
+      const dataToSend = {
+        ...formData,
+        tipo_reserva: tipoReserva,
+        carreras_ids: JSON.stringify(formData.carreras_ids || [])
+      };
+      
+      await apiService.createReserva(dataToSend);
       setShowForm(false);
-      setFormData({
-        aula_id: '',
-        solicitante_nombre: '',
-        solicitante_email: '',
-        solicitante_telefono: '',
-        motivo: '',
-        descripcion: '',
-        fecha_reserva: '',
-        hora_inicio: '',
-        hora_fin: ''
-      });
+      resetForm();
       loadReservas();
     } catch (error) {
       setError('Error al crear reserva: ' + (error.response?.data?.error || error.message));
     } finally {
       setLoading(false);
     }
+  };
+
+  const resetForm = () => {
+    setTipoReserva('cuatrimestre');
+    setFormData({
+      tipo_reserva: 'cuatrimestre',
+      aula_id: '',
+      solicitante_nombre: '',
+      solicitante_email: '',
+      solicitante_telefono: '',
+      motivo: '',
+      descripcion: '',
+      fecha_inicio: '',
+      fecha_fin: '',
+      hora_inicio: '',
+      hora_fin: '',
+      cuatrimestre: '',
+      anio: '',
+      asignatura_id: '',
+      carreras_ids: []
+    });
+    setMaterias([]);
   };
 
   const handleStatusChange = async (reservaId, nuevoEstado, observaciones = '') => {
@@ -317,22 +408,124 @@ const ReservasManager = () => {
       {/* Modal de Nueva Reserva */}
       {showForm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">
                   Nueva Reserva de Aula
                 </h2>
                 <button
-                  onClick={() => setShowForm(false)}
+                  onClick={() => {
+                    setShowForm(false);
+                    resetForm();
+                  }}
                   className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
                 >
                   <X className="w-6 h-6" />
                 </button>
               </div>
               
+              {/* Selector de Tipo de Reserva */}
+              <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  Tipo de Reserva *
+                </label>
+                <div className="grid grid-cols-2 gap-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTipoReserva('cuatrimestre');
+                      setFormData({...formData, tipo_reserva: 'cuatrimestre'});
+                    }}
+                    className={`p-4 rounded-lg border-2 transition-all ${
+                      tipoReserva === 'cuatrimestre'
+                        ? 'border-blue-600 bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-100'
+                        : 'border-gray-300 dark:border-gray-600 hover:border-blue-400'
+                    }`}
+                  >
+                    <Calendar className="w-6 h-6 mx-auto mb-2" />
+                    <div className="font-semibold">Por Cuatrimestre</div>
+                    <div className="text-xs mt-1 opacity-75">Reserva semestral para asignatura</div>
+                  </button>
+                  
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTipoReserva('eventual');
+                      setFormData({...formData, tipo_reserva: 'eventual'});
+                    }}
+                    className={`p-4 rounded-lg border-2 transition-all ${
+                      tipoReserva === 'eventual'
+                        ? 'border-blue-600 bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-100'
+                        : 'border-gray-300 dark:border-gray-600 hover:border-blue-400'
+                    }`}
+                  >
+                    <Clock className="w-6 h-6 mx-auto mb-2" />
+                    <div className="font-semibold">Préstamo Eventual</div>
+                    <div className="text-xs mt-1 opacity-75">Reserva con fecha específica</div>
+                  </button>
+                </div>
+              </div>
+              
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Información del Solicitante */}
+                <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                  <h3 className="text-md font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
+                    <GraduationCap className="w-5 h-5 mr-2 text-blue-600" />
+                    Información del Solicitante
+                  </h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Nombre Completo *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.solicitante_nombre}
+                        onChange={(e) => setFormData({...formData, solicitante_nombre: e.target.value})}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        placeholder="Nombre completo"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Email *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.solicitante_email}
+                        onChange={(e) => setFormData({...formData, solicitante_email: e.target.value})}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        placeholder="email@ejemplo.com"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Teléfono
+                      </label>
+                      <input
+                        type="tel"
+                        value={formData.solicitante_telefono}
+                        onChange={(e) => setFormData({...formData, solicitante_telefono: e.target.value})}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        placeholder="Número de teléfono"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Aula */}
+                <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                  <h3 className="text-md font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
+                    <MapPin className="w-5 h-5 mr-2 text-blue-600" />
+                    Selección de Aula
+                  </h3>
+                  
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                       Aula *
@@ -346,129 +539,248 @@ const ReservasManager = () => {
                       <option value="">Seleccionar aula</option>
                       {aulas.map(aula => (
                         <option key={aula.id} value={aula.id}>
-                          {aula.nombre} - {aula.edificio} (Cap: {aula.capacidad})
+                          {aula.nombre} - {aula.edificio} (Capacidad: {aula.capacidad})
                         </option>
                       ))}
                     </select>
                   </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Fecha de Reserva *
-                    </label>
-                    <input
-                      type="date"
-                      required
-                      min={today}
-                      value={formData.fecha_reserva}
-                      onChange={(e) => setFormData({...formData, fecha_reserva: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    />
-                  </div>
                 </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Hora de Inicio *
-                    </label>
-                    <input
-                      type="time"
-                      required
-                      value={formData.hora_inicio}
-                      onChange={(e) => setFormData({...formData, hora_inicio: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    />
+
+                {/* Campos específicos según tipo de reserva */}
+                {tipoReserva === 'eventual' ? (
+                  /* PRÉSTAMO EVENTUAL */
+                  <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                    <h3 className="text-md font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
+                      <Clock className="w-5 h-5 mr-2 text-blue-600" />
+                      Período del Préstamo
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Fecha de Inicio *
+                        </label>
+                        <input
+                          type="date"
+                          required
+                          min={today}
+                          value={formData.fecha_inicio}
+                          onChange={(e) => setFormData({...formData, fecha_inicio: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Fecha de Fin *
+                        </label>
+                        <input
+                          type="date"
+                          required
+                          min={formData.fecha_inicio || today}
+                          value={formData.fecha_fin}
+                          onChange={(e) => setFormData({...formData, fecha_fin: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Hora de Inicio *
+                        </label>
+                        <input
+                          type="time"
+                          required
+                          value={formData.hora_inicio}
+                          onChange={(e) => setFormData({...formData, hora_inicio: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Hora de Fin *
+                        </label>
+                        <input
+                          type="time"
+                          required
+                          value={formData.hora_fin}
+                          onChange={(e) => setFormData({...formData, hora_fin: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        />
+                      </div>
+                    </div>
                   </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Hora de Fin *
-                    </label>
-                    <input
-                      type="time"
-                      required
-                      value={formData.hora_fin}
-                      onChange={(e) => setFormData({...formData, hora_fin: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    />
+                ) : (
+                  /* RESERVA POR CUATRIMESTRE */
+                  <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                    <h3 className="text-md font-semibold text-gray-900 dark:text-white mb-3 flex items-center">
+                      <BookOpen className="w-5 h-5 mr-2 text-blue-600" />
+                      Información Académica
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Cuatrimestre *
+                        </label>
+                        <select
+                          required
+                          value={formData.cuatrimestre}
+                          onChange={(e) => setFormData({...formData, cuatrimestre: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        >
+                          <option value="">Seleccionar cuatrimestre</option>
+                          <option value="1">Primer Cuatrimestre</option>
+                          <option value="2">Segundo Cuatrimestre</option>
+                          <option value="anual">Anual</option>
+                        </select>
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Año *
+                        </label>
+                        <select
+                          required
+                          value={formData.anio}
+                          onChange={(e) => setFormData({...formData, anio: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        >
+                          <option value="">Seleccionar año</option>
+                          <option value="1">1º Año</option>
+                          <option value="2">2º Año</option>
+                          <option value="3">3º Año</option>
+                          <option value="4">4º Año</option>
+                          <option value="5">5º Año</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    {/* Selección múltiple de carreras */}
+                    <div className="mb-4">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Carreras * (puede seleccionar múltiples)
+                      </label>
+                      <div className="border border-gray-300 dark:border-gray-600 rounded-lg p-3 max-h-48 overflow-y-auto bg-white dark:bg-gray-700">
+                        {carreras.map(carrera => (
+                          <label
+                            key={carrera.id}
+                            className="flex items-center p-2 hover:bg-gray-100 dark:hover:bg-gray-600 rounded cursor-pointer"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={(formData.carreras_ids || []).includes(carrera.id.toString())}
+                              onChange={() => handleCarreraChange(carrera.id.toString())}
+                              className="mr-3 h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                            />
+                            <div className="flex-1">
+                              <div className="text-sm font-medium text-gray-900 dark:text-white">
+                                {carrera.nombre}
+                              </div>
+                              <div className="text-xs text-gray-500 dark:text-gray-400">
+                                {carrera.facultad}
+                              </div>
+                            </div>
+                          </label>
+                        ))}
+                      </div>
+                      {formData.carreras_ids && formData.carreras_ids.length > 0 && (
+                        <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
+                          {formData.carreras_ids.length} carrera(s) seleccionada(s)
+                        </p>
+                      )}
+                    </div>
+                    
+                    {/* Asignatura (opcional para filtrar materias) */}
+                    {materias.length > 0 && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Asignatura
+                        </label>
+                        <select
+                          value={formData.asignatura_id}
+                          onChange={(e) => setFormData({...formData, asignatura_id: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        >
+                          <option value="">Seleccionar asignatura (opcional)</option>
+                          {materias.map(materia => (
+                            <option key={materia.id} value={materia.id}>
+                              {materia.nombre}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Hora de Inicio *
+                        </label>
+                        <input
+                          type="time"
+                          required
+                          value={formData.hora_inicio}
+                          onChange={(e) => setFormData({...formData, hora_inicio: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          Hora de Fin *
+                        </label>
+                        <input
+                          type="time"
+                          required
+                          value={formData.hora_fin}
+                          onChange={(e) => setFormData({...formData, hora_fin: e.target.value})}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        />
+                      </div>
+                    </div>
                   </div>
-                </div>
+                )}
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Motivo y Descripción */}
+                <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Nombre del Solicitante *
+                      Motivo de la Reserva *
                     </label>
                     <input
                       type="text"
                       required
-                      value={formData.solicitante_nombre}
-                      onChange={(e) => setFormData({...formData, solicitante_nombre: e.target.value})}
+                      value={formData.motivo}
+                      onChange={(e) => setFormData({...formData, motivo: e.target.value})}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      placeholder="Nombre completo"
+                      placeholder="Ej: Clase de Programación, Reunión de estudio, etc."
                     />
                   </div>
                   
-                  <div>
+                  <div className="mt-4">
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Email *
+                      Descripción Adicional
                     </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.solicitante_email}
-                      onChange={(e) => setFormData({...formData, solicitante_email: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      placeholder="email@ejemplo.com"
+                    <textarea
+                      rows={3}
+                      value={formData.descripcion}
+                      onChange={(e) => setFormData({...formData, descripcion: e.target.value})}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
+                      placeholder="Información adicional sobre la reserva..."
                     />
                   </div>
                 </div>
                 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Teléfono
-                  </label>
-                  <input
-                    type="tel"
-                    value={formData.solicitante_telefono}
-                    onChange={(e) => setFormData({...formData, solicitante_telefono: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    placeholder="Número de teléfono"
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Motivo de la Reserva *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.motivo}
-                    onChange={(e) => setFormData({...formData, motivo: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    placeholder="Ej: Reunión de estudio, Conferencia, etc."
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Descripción Adicional
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={formData.descripcion}
-                    onChange={(e) => setFormData({...formData, descripcion: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
-                    placeholder="Información adicional sobre la reserva..."
-                  />
-                </div>
-                
-                <div className="flex justify-end gap-3 pt-4">
+                {/* Botones de acción */}
+                <div className="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
                   <button
                     type="button"
-                    onClick={() => setShowForm(false)}
+                    onClick={() => {
+                      setShowForm(false);
+                      resetForm();
+                    }}
                     className="px-4 py-2 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                   >
                     Cancelar

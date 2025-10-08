@@ -5,17 +5,24 @@ const db = require('../config/database');
 // GET /api/reservas - Obtener todas las reservas con filtros
 router.get('/', async (req, res) => {
   try {
-    const { fecha, aula_id, estado } = req.query;
+    const { fecha, aula_id, estado, tipo_reserva } = req.query;
     
     let query = `
       SELECT 
         r.id,
+        r.tipo_reserva,
         r.solicitante_nombre,
         r.solicitante_email,
         r.solicitante_telefono,
         r.motivo,
         r.descripcion,
         r.fecha_reserva,
+        r.fecha_inicio,
+        r.fecha_fin,
+        r.cuatrimestre,
+        r.anio,
+        r.asignatura_id,
+        r.carreras_ids,
         r.hora_inicio,
         r.hora_fin,
         r.estado,
@@ -33,8 +40,8 @@ router.get('/', async (req, res) => {
     const params = [];
     
     if (fecha) {
-      query += ` AND r.fecha_reserva = ?`;
-      params.push(fecha);
+      query += ` AND (r.fecha_reserva = ? OR (r.fecha_inicio <= ? AND r.fecha_fin >= ?))`;
+      params.push(fecha, fecha, fecha);
     }
     
     if (aula_id) {
@@ -47,7 +54,12 @@ router.get('/', async (req, res) => {
       params.push(estado);
     }
     
-    query += ` ORDER BY r.fecha_reserva DESC, r.hora_inicio ASC`;
+    if (tipo_reserva) {
+      query += ` AND r.tipo_reserva = ?`;
+      params.push(tipo_reserva);
+    }
+    
+    query += ` ORDER BY r.created_at DESC`;
     
     const result = await db.query(query, params);
     
@@ -89,9 +101,19 @@ router.get('/:id', async (req, res) => {
       });
     }
     
+    // Parsear carreras_ids si existe
+    const reserva = result.rows[0];
+    if (reserva.carreras_ids) {
+      try {
+        reserva.carreras_ids = JSON.parse(reserva.carreras_ids);
+      } catch (e) {
+        reserva.carreras_ids = [];
+      }
+    }
+    
     res.json({
       success: true,
-      data: result.rows[0]
+      data: reserva
     });
   } catch (error) {
     console.error('Error al obtener reserva:', error);
@@ -106,60 +128,178 @@ router.get('/:id', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     const {
+      tipo_reserva,
       aula_id,
       solicitante_nombre,
       solicitante_email,
       solicitante_telefono,
       motivo,
       descripcion,
-      fecha_reserva,
+      // Para eventual
+      fecha_inicio,
+      fecha_fin,
+      // Para cuatrimestre
+      cuatrimestre,
+      anio,
+      asignatura_id,
+      carreras_ids,
+      // Común
       hora_inicio,
       hora_fin
     } = req.body;
     
     // Validaciones básicas
-    if (!aula_id || !solicitante_nombre || !solicitante_email || !motivo || !fecha_reserva || !hora_inicio || !hora_fin) {
+    if (!aula_id || !solicitante_nombre || !solicitante_email || !motivo || !hora_inicio || !hora_fin) {
       return res.status(400).json({
         success: false,
-        error: 'Faltan campos requeridos'
+        error: 'Faltan campos requeridos básicos'
       });
+    }
+
+    // Validaciones según tipo de reserva
+    const tipoReservaActual = tipo_reserva || 'cuatrimestre';
+    
+    if (tipoReservaActual === 'eventual') {
+      if (!fecha_inicio || !fecha_fin) {
+        return res.status(400).json({
+          success: false,
+          error: 'Para préstamo eventual se requiere fecha de inicio y fin'
+        });
+      }
+      
+      // Validar que fecha_inicio <= fecha_fin
+      if (new Date(fecha_inicio) > new Date(fecha_fin)) {
+        return res.status(400).json({
+          success: false,
+          error: 'La fecha de inicio no puede ser posterior a la fecha de fin'
+        });
+      }
+    } else if (tipoReservaActual === 'cuatrimestre') {
+      if (!cuatrimestre || !anio) {
+        return res.status(400).json({
+          success: false,
+          error: 'Para reserva por cuatrimestre se requiere cuatrimestre y año'
+        });
+      }
+      
+      if (!carreras_ids || carreras_ids === '[]') {
+        return res.status(400).json({
+          success: false,
+          error: 'Debe seleccionar al menos una carrera'
+        });
+      }
     }
     
     // Verificar disponibilidad del aula
-    const conflictQuery = await db.query(`
-      SELECT COUNT(*) as conflictos
-      FROM reservas 
-      WHERE aula_id = ? 
-        AND fecha_reserva = ?
-        AND estado != 'rechazada' 
-        AND estado != 'cancelada'
-        AND (
-          (hora_inicio < ? AND hora_fin > ?) OR
-          (hora_inicio < ? AND hora_fin > ?) OR
-          (hora_inicio >= ? AND hora_fin <= ?)
-        )
-    `, [aula_id, fecha_reserva, hora_fin, hora_inicio, hora_fin, hora_inicio, hora_inicio, hora_fin]);
+    // Para eventual: verificar en el rango de fechas
+    // Para cuatrimestre: verificar en todo el cuatrimestre (se puede mejorar)
+    let conflictQuery;
+    
+    if (tipoReservaActual === 'eventual') {
+      conflictQuery = await db.query(`
+        SELECT COUNT(*) as conflictos
+        FROM reservas 
+        WHERE aula_id = ? 
+          AND tipo_reserva = 'eventual'
+          AND estado != 'rechazada' 
+          AND estado != 'cancelada'
+          AND (
+            (fecha_inicio <= ? AND fecha_fin >= ?) OR
+            (fecha_inicio <= ? AND fecha_fin >= ?) OR
+            (fecha_inicio >= ? AND fecha_fin <= ?)
+          )
+          AND (
+            (hora_inicio < ? AND hora_fin > ?) OR
+            (hora_inicio < ? AND hora_fin > ?) OR
+            (hora_inicio >= ? AND hora_fin <= ?)
+          )
+      `, [
+        aula_id, 
+        fecha_fin, fecha_inicio,
+        fecha_fin, fecha_inicio,
+        fecha_inicio, fecha_fin,
+        hora_fin, hora_inicio,
+        hora_fin, hora_inicio,
+        hora_inicio, hora_fin
+      ]);
+    } else {
+      // Para cuatrimestre, verificar si ya hay reserva para ese aula en ese cuatrimestre/año
+      conflictQuery = await db.query(`
+        SELECT COUNT(*) as conflictos
+        FROM reservas 
+        WHERE aula_id = ? 
+          AND tipo_reserva = 'cuatrimestre'
+          AND cuatrimestre = ?
+          AND anio = ?
+          AND estado != 'rechazada' 
+          AND estado != 'cancelada'
+          AND (
+            (hora_inicio < ? AND hora_fin > ?) OR
+            (hora_inicio < ? AND hora_fin > ?) OR
+            (hora_inicio >= ? AND hora_fin <= ?)
+          )
+      `, [
+        aula_id, 
+        cuatrimestre,
+        anio,
+        hora_fin, hora_inicio,
+        hora_fin, hora_inicio,
+        hora_inicio, hora_fin
+      ]);
+    }
     
     if (conflictQuery.rows[0].conflictos > 0) {
       return res.status(409).json({
         success: false,
-        error: 'El aula ya está reservada en ese horario'
+        error: 'El aula ya está reservada en ese horario y período'
       });
     }
     
     // Crear la reserva
-    const result = await db.query(`
+    const insertQuery = `
       INSERT INTO reservas (
-        aula_id, solicitante_nombre, solicitante_email, solicitante_telefono,
-        motivo, descripcion, fecha_reserva, hora_inicio, hora_fin
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `, [aula_id, solicitante_nombre, solicitante_email, solicitante_telefono, motivo, descripcion, fecha_reserva, hora_inicio, hora_fin]);
+        tipo_reserva,
+        aula_id, 
+        solicitante_nombre, 
+        solicitante_email, 
+        solicitante_telefono,
+        motivo, 
+        descripcion, 
+        fecha_inicio,
+        fecha_fin,
+        cuatrimestre,
+        anio,
+        asignatura_id,
+        carreras_ids,
+        hora_inicio, 
+        hora_fin
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `;
+    
+    const result = await db.query(insertQuery, [
+      tipoReservaActual,
+      aula_id, 
+      solicitante_nombre, 
+      solicitante_email, 
+      solicitante_telefono || null,
+      motivo, 
+      descripcion || null,
+      fecha_inicio || null,
+      fecha_fin || null,
+      cuatrimestre || null,
+      anio || null,
+      asignatura_id || null,
+      carreras_ids || null,
+      hora_inicio, 
+      hora_fin
+    ]);
     
     res.status(201).json({
       success: true,
       message: 'Reserva creada exitosamente',
       data: {
         id: result.insertId,
+        tipo_reserva: tipoReservaActual,
         estado: 'pendiente'
       }
     });
