@@ -1,0 +1,15 @@
+# Ignorar todos los archivos SQL de backup
+*.sql
+
+# Excepto el README
+!README.md
+
+# Ignorar archivos comprimidos
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# Ignorar archivos temporales
+*.tmp
+*.bak
