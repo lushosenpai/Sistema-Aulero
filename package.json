@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Sistema completo de consulta de horarios universitarios",
   "main": "backend/server.js",
+  "homepage": "/cuvm/",
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && npm run dev",
